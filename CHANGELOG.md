@@ -23,4 +23,13 @@
 
 ---
 
-未读档口径见 `PROTOCOL.md`（原 `PLAN-unread.md` 的口径已并入该文件并移除）。
+未读档口径见 `PLAN-list-push.md`（原 `PLAN-unread.md` 的口径已并入该文件并移除）。
+---
+
+## v0.10.0 发布记录（2026-12-19）
+
+- npm：`dsh-dial-connector@0.10.0`（`dist-tags.latest = 0.10.0`），MIT。
+- GitHub：https://github.com/exa160/dsh-dial-connector（public，topic `dsh-plugin`）。
+- 产物：`dsh-dial-connector-0.10.0.tgz`，40 个文件 / 230 kB（解包 469 kB）；
+  npm shasum `753859f84f9ba5db6c867e4c1f0c38fb1e92669c`。
+- README / LICENSE / CHANGELOG 与 `docs/`（协议、交接、固件验收要求）随包发布，已做隐私脱敏。
