@@ -1,0 +1,24 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    dsh-dial-connector icon: a desk dial device seen from the front — a small
+    screen above a rotary encoder, with a live status light.
+    Original artwork for the dial-connector plugin.
+  -->
+  <rect x="5" y="7.5" width="26" height="21" rx="5.5" fill="url(#m5-body)" stroke="#6B7A8C" stroke-width="1.4" />
+  <rect x="8.6" y="10.8" width="18.8" height="6.4" rx="1.6" fill="#1F2A33" />
+  <rect x="10.4" y="12.6" width="9.2" height="1.5" rx="0.75" fill="#8FD7FF" />
+  <rect x="10.4" y="15.1" width="13.6" height="1.1" rx="0.55" fill="#5C7285" />
+  <circle cx="18" cy="22.4" r="4.6" fill="url(#m5-knob)" stroke="#2C5FA8" stroke-width="1" />
+  <path d="M18 19.6V21.6" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" />
+  <circle cx="27.4" cy="12.8" r="1.35" fill="#41E1AC" />
+  <defs>
+    <linearGradient id="m5-body" x1="18" y1="7.5" x2="18" y2="28.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2F6FB" />
+      <stop offset="1" stop-color="#B7C5D6" />
+    </linearGradient>
+    <linearGradient id="m5-knob" x1="14.2" y1="18.6" x2="21.8" y2="26.2" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#66B3FF" />
+      <stop offset="1" stop-color="#2E7BE0" />
+    </linearGradient>
+  </defs>
+</svg>

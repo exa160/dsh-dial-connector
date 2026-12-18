@@ -1,0 +1,29 @@
+# dsh-dial-connector bundle: mounts the dial desk companion plugin into any
+# base-backed profile (web / headless / sdk). The admin page, the device
+# routes, the discovery socket and the device authentication provider all live
+# in this package; the patch below only declares the row and its defaults.
+# Every field can be overridden by a later patch targeting `dial-connector`.
+
+- insert:
+    - id: dial-connector
+      name: 'dsh-dial-connector'
+      config:
+        # UDP discovery socket; 0 disables discovery entirely.
+        discoveryPort: 48183
+        # Paired-device quota in the credential store.
+        maxDevices: 8
+        # One pairing ticket's lifetime and the pending pool size.
+        pairingTicketTtlMs: 120000
+        maxPendingPairs: 8
+        # Pairing creations per client IP per minute.
+        pairCreatePerMinute: 12
+        # Root sessions shown on the dial; one encoder detent per slot.
+        sessionsShown: 16
+        # Detail payload caps and SSE frame cadence.
+        detailTailChars: 1200
+        liveTailIntervalMs: 300
+        listFrameIntervalMs: 1000
+        # How long the cold-session snapshot stays fresh. The Host's cold
+        # listing walks the persistence root, so the dial reads it at most
+        # once per window instead of once per event.
+        corpusTtlMs: 30000

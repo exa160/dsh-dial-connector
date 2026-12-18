@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Dial connector",
+    "description": "Pairs a dial desk device with this Harness over the LAN. The device screen shows the recent sessions, one session's live detail with its exact token usage, and a streaming status tail; a session that waits for a human answer or a permission decision is reported as such, and the device may answer it while the Web console answers the same request. The owner approves pairing and manages paired devices in the Dial connector page of the Settings panel. The device authenticates with its own bearer token, the host keeps only the token hash, and every device endpoint is refused to anything that is not a paired device. Turning the plugin off removes the Settings page, the device routes and the UDP discovery socket; paired device records stay in the credential store.",
+    "detail": "docs/DETAIL.md"
+  }
+}

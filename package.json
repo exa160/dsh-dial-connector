@@ -1,0 +1,70 @@
+{
+  "name": "dsh-dial-connector",
+  "version": "0.10.0",
+  "description": "Dial desk companion for DeepSeek Harness: pair a dial device (M5Dial, SuperDial) over the LAN, then show the session list, one session's live detail and token usage on its screen.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "locale/*.json",
+    "icon.svg",
+    "docs",
+    "cordis.patch.yml",
+    "package.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/exa160/dsh-dial-connector.git"
+  },
+  "homepage": "https://github.com/exa160/dsh-dial-connector#readme",
+  "bugs": {
+    "url": "https://github.com/exa160/dsh-dial-connector/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "dial",
+    "connector",
+    "m5",
+    "m5stack",
+    "m5dial",
+    "superdial",
+    "lan",
+    "hardware"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.3",
+    "node": ">=22.6"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.20.0-alpha.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-connection"
+      ]
+    }
+  }
+}
