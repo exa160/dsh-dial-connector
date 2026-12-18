@@ -15,34 +15,34 @@
 
 | 宿主 | 地址 | DSH 版本 | 插件 | 安装方式 |
 |---|---|---|---|---|
-| NASLinux（本机） | `192.168.100.127:3080` | 0.3.0-rc.3 | 运行中 v0.9.1；profile `link:` 已指向本仓库目录（v0.10.0），**下次重启生效** | profile `link:` → 本仓库目录 |
-| FAEX1（51） | `192.168.100.51:3080` | **0.3.0-rc.4** | **v0.10.0**（已换装并重启） | profile `link:` → `/home/exa160/work/plugin/dsh-dial-connector` |
+| 本机 | `192.168.x.x:3080` | 0.3.0-rc.3 | 运行中 v0.9.1；profile `link:` 已指向本仓库目录（v0.10.0），**下次重启生效** | profile `link:` → 本仓库目录 |
+| 主机 B | `192.168.x.x:3080` | **0.3.0-rc.4** | **v0.10.0**（已换装并重启） | profile `link:` → `<插件目录>` |
 
-**51 上的装法**：
+**主机 B 上的装法**：
 
-1. 插件源码放 `/home/exa160/work/plugin/dsh-dial-connector/`（不含 `node_modules`）；
+1. 插件源码放 `<插件目录>/`（不含 `node_modules`）；
 2. `node_modules/` 从旧插件目录复制（`schemastery` 是插件自己的依赖，
    profile 的 pnpm 工作区**不会**给 link 进来的包装依赖）；
 3. profile 的 `package.json`：`dependencies` 与 `dsh.profile.bundles` 里都指向
    `dsh-dial-connector`（`link:` 指向上述目录）；
 4. `pnpm install`（PATH 要带 `~/.npm-global/bin`）→ profile 的 `node_modules/`
    里出现 `dsh-dial-connector` 软链；
-5. 重启 DSH（51 上是裸进程 `dsh web`，cwd=`/home/exa160`，**没有** systemd 单元；
+5. 重启 DSH（主机 B 上是裸进程 `dsh web`，cwd=`<家目录>`，**没有** systemd 单元；
    重起法：`kill -TERM <pid>` 后 `setsid nohup dsh web &`）。
 
 **运行环境事实**：
 
-- 51 的 DSH 是**裸进程**（`dsh web`，无 systemd 单元）：换插件 / 升级 DSH / 换 Node 后
+- 主机 B 的 DSH 是**裸进程**（`dsh web`，无 systemd 单元）：换插件 / 升级 DSH / 换 Node 后
   都要手动 `kill -TERM` + `setsid nohup dsh web &` 重起。
 - DSH 硬校验插件的 `engines.dsh`：不覆盖当前 DSH 版本的 bundle 在启动时**直接跳过**
-  （日志 `skipping profile bundle …`）。51 上其它插件（如 `dsh-miloco-bridge`）的
+  （日志 `skipping profile bundle …`）。主机 B 上其它插件（如 `dsh-miloco-bridge`）的
   `engines.dsh` 必须覆盖 0.3.0-rc.4 才会装载。
-- 51 的 Node 是 **26.15.1**（NodeSource apt 源），满足 DSH 0.3.0-rc.4 的
+- 主机 B 的 Node 是 **26.15.1**（NodeSource apt 源），满足 DSH 0.3.0-rc.4 的
   `engines.node: ^24.22.3 || >=26.13.1`。NodeSource 的 nodejs 替换 Ubuntu 捆绑包时
   会移除其 dev 工具包（webpack / eslint / node-gyp / libnode-dev / nodejs-doc）——
-  51 上没有需要它们的场景：ESP-IDF 固件构建走 IDF 自带工具链，插件依赖（schemastery）
+  主机 B 上没有需要它们的场景：ESP-IDF 固件构建走 IDF 自带工具链，插件依赖（schemastery）
   是纯 JS、无需编译原生模块。
-- 本机（NASLinux）是 **0.3.0-rc.3**，51 是 **0.3.0-rc.4** —— 两台差一个 rc，
+- 本机是 **0.3.0-rc.3**，主机 B 是 **0.3.0-rc.4** —— 两台差一个 rc，
   但 dial 协议侧行为一致（`proto: 2`、11 个 caps）。
 
 **凭证 scope 与 bundle 行 id**：凭证 scope 与 bundle 行 id 都是 **`dial-connector`**。
@@ -50,24 +50,24 @@
 （`src/devices.js` 的 `LEGACY_SCOPE`，令牌哈希随记录搬走；迁移完成前读记录还会回落到
 旧 scope）——**不需要重新配对**。若 profile 的 `cordis.patch.yml` 曾按行 id 覆盖过
 `config`，行 id 必须用 `dial-connector`（bundle patch 语义是整行替换 `config`，不合并）；
-本机与 51 的 profile 都没有覆盖过该行。
+本机与主机 B 的 profile 都没有覆盖过该行。
 
 ### M5Dial 真机验证现状（2026-12-18）
 
-- **构建（51）**：`m5dial_idf.bin` **0x23cb10**（app 分区 0x280000，余 0x434f0 / 11%），
+- **构建（主机 B）**：`m5dial_idf.bin` **0x23cb10**（app 分区 0x280000，余 0x434f0 / 11%），
   静态 **DIRAM 192,618 B / 56.36%**，IRAM 16,384 B / 100%。
-- **烧写（51）**：`idf.py -p /dev/ttyACM0 -b 460800 flash` 成功（esptool Hash OK，
-  hard reset）；启动无 panic/WDT，WiFi 连接 `XMBox` 得到 `192.168.100.248`，
+- **烧写（主机 B）**：`idf.py -p /dev/ttyACM0 -b 460800 flash` 成功（esptool Hash OK，
+  hard reset）；启动无 panic/WDT，WiFi 连接 `<WiFi SSID>` 得到 `192.168.x.x`，
   SSE `hello: proto=2 caps=11 rows=16`。
 - **真机连续待答（通过）**：从根会话连续两条提问，设备串口序列为
   `answer ok (status=200)` → `ui: 答后就地前进到下一条待答` → 装载第二条 →
   `answer ok (status=200)` → `ui: 答后已无待答，退出待答页`；两道题均在 M5Dial 作答
   （Q1「能显示」、Q2「已前进」）。
-- **UI 渲染**：51 上 `render.py --page pending/approval` 通过；截图在
+- **UI 渲染**：主机 B 上 `render.py --page pending/approval` 通过；截图在
   `shared/docs/images/m5dial-{pending,approval}-2026-12-18.png`。
-- **当前限制**：设备当前仍配对 `.127`（本机运行中 v0.9.1），因此上述真机验证覆盖的是
-  **固件连续待答 UI**，不是 51 v0.10.0 gateway 的真实设备路径；要验它需把设备重新配对
-  到 51，或重启本机 DSH 让 v0.10.0 生效。测试期间 `.127` 的 detail GET/PATCH 多次
+- **当前限制**：设备当前仍配对本机（本机运行中 v0.9.1），因此上述真机验证覆盖的是
+  **固件连续待答 UI**，不是 主机 B v0.10.0 gateway 的真实设备路径；要验它需把设备重新配对
+  到 主机 B，或重启本机 DSH 让 v0.10.0 生效。测试期间本机的 detail GET/PATCH 多次
   1.5 s 超时（SSE/POST 正常），部署时应复核宿主 detail 延迟。
 
 ### 仍开放的事项
@@ -137,8 +137,8 @@ dsh plugin --profile web add /path/to/dsh-dial-connector
 ### 2.2 前置条件（重要）
 
 1. **局域网监听**：dsh 默认只监听回环地址。设备要连上，必须以局域网 IP 启动：
-   `dsh web --host 192.168.100.51`（不支持 `0.0.0.0`）。
-2. **Host 校验**：Connection 对所有 `/api` 前缀请求校验 `Host` 头。设备请求的 `Host: 192.168.100.51:3080`
+   `dsh web --host 192.168.x.x`（不支持 `0.0.0.0`）。
+2. **Host 校验**：Connection 对所有 `/api` 前缀请求校验 `Host` 头。设备请求的 `Host: 192.168.x.x:3080`
    等于监听地址字面量即可通过；若经过反代/端口映射，需要把对外地址加入 Connection 的 `trustedHosts` 配置。
    这条校验对**匿名路由同样生效**，所以配对接口也必须带正确的 `Host`。
 3. 设备与主机在同一局域网、无 AP 隔离（已确认）。
@@ -538,7 +538,7 @@ composition, never as a total"——四段色带之和明显小于压力环已�
 | 方向 | 帧 | 说明 |
 |---|---|---|
 | 设备→广播 | `{"v":1,"t":"discover","id":"…","name":"…"}` | 主机单播回 `{"v":1,"t":"host","name":主机名,"port":3080,"protocol":"http:","proto":2}`；设备以回包源 IP 为主机地址 |
-| 设备→广播 | `{"v":1,"t":"announce","id":"…","name":"…","code":"042913"}` | 配对模式信标；管理页“发现的 Dial”列表（TTL 10 分钟，上限 16 条） |
+| 设备→广播 | `{"v":1,"t":"announce","id":"…","name":"…","code":"123456"}` | 配对模式信标；管理页“发现的 Dial”列表（TTL 10 分钟，上限 16 条） |
 | 设备→广播 | `{"v":1,"t":"leave","id":"…"}` | 从发现列表移除 |
 | 管理→单播 | `{"v":1,"t":"invite"}` | 管理页“邀请配对”，提示目标 Dial 进入配对模式 |
 
@@ -699,10 +699,10 @@ composition, never as a total"——四段色带之和明显小于压力环已�
 
 ### 7.2 真实 dsh 上的实测状态
 
-当前实测状态见 **§0**（部署现状与 M5Dial 真机验证现状）：51 上 v0.10.0 已换装并重启、
+当前实测状态见 **§0**（部署现状与 M5Dial 真机验证现状）：主机 B 上 v0.10.0 已换装并重启、
 设备接口已装载；M5Dial 固件侧真机验证（烧写、`hello: proto=2 caps=11 rows=16`、
-连续待答）已通过。**仍待复核**：51 的 gateway 真实设备路径（设备当前配对 `.127`）；
-`.127` 上 detail GET/PATCH 的延迟（测试期间多次 1.5 s 超时）。
+连续待答）已通过。**仍待复核**：主机 B 的 gateway 真实设备路径（设备当前配对 `本机`）；
+`本机` 上 detail GET/PATCH 的延迟（测试期间多次 1.5 s 超时）。
 
 **dsh 侧集成测试清单**见第 9 节。
 
@@ -735,7 +735,7 @@ composition, never as a total"——四段色带之和明显小于压力环已�
   `records`（内部实现），DSH 升级后形状变化会降级为 `null` 而非报错。未读“变未读时刻”
   无 backlog（只在插件运行期间可观察）。标记已读是全局写：dial 与 Web GUI 互相可见。
 - **提问的 `intent` 不可见**：计划评审与 CUA 授权在日志侧与普通提问无法区分。
-- **部署侧延迟**：测试期间 `.127` 宿主的 detail GET/PATCH 多次 1.5 s 超时（SSE/POST 正常）；
+- **部署侧延迟**：测试期间 `本机` 宿主的 detail GET/PATCH 多次 1.5 s 超时（SSE/POST 正常）；
   部署时应复核宿主 detail 延迟（见 §0）。
 
 ---

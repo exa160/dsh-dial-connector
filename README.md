@@ -1,6 +1,6 @@
 # dsh-dial-connector
 
-**把一台桌面旋钮屏设备（M5Dial / SuperDial / 任何走 dial 协议的设备）接进 DeepSeek Harness：设备屏幕实时显示会话列表、单会话详情、token 占用与打字尾巴，并能在旋钮上直接替主人回答提问与审批。**
+**把桌面旋钮屏设备接进 DSH：插件在宿主侧提供设备接口、推送流与配对管理，设备据此展示会话与代答。**
 
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/exa160/dsh-dial-connector)
 [![npm](https://img.shields.io/npm/v/dsh-dial-connector)](https://www.npmjs.com/package/dsh-dial-connector)
@@ -58,7 +58,7 @@ dsh plugin --profile web add github:exa160/dsh-dial-connector
 1. **让 Harness 在局域网可达**（关键）：DSH 默认只监听回环地址，设备连不上。
 
    ```bash
-   dsh web --host 192.168.100.51    # 不支持 0.0.0.0
+   dsh web --host 192.168.x.x    # 填你的局域网 IP；不支持 0.0.0.0
    ```
 
 2. **让设备进入配对模式**：M5Dial / SuperDial 上长按旋钮进入配对，屏显 6 位码，
