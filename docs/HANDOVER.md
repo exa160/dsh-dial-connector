@@ -829,7 +829,7 @@ dsh-dial-connector/            ← 仓库根 = 可安装的包（Host 插件 + C
     REQUIREMENTS-token-by-kind.md   ← 固件侧需求与验收条款（当前口径）
     DETAIL.md                  ← 详情文档（英文）
     DETAIL.zh.md               ← 详情文档（中文）
-    preview.svg                ← 详情文档配图
+    images/                    ← README 与详情页用的实机截图（已脱敏）
 ```
 
 > 本地冒烟（`.smoke/`）与固件工程在开发工作区，不随本包发布。

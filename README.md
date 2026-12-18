@@ -18,9 +18,9 @@
 
 M5Dial 固件 UI（240×240 圆屏）：
 
-| 待答提问 | 待批审批 |
-|---|---|
-| ![M5Dial 设备端待答提问页](docs/images/m5dial-pending-2026-12-18.png) | ![M5Dial 设备端待批审批页](docs/images/m5dial-approval-2026-12-18.png) |
+| 会话列表 | 轮盘布局 | 待答提问 | 待批审批 |
+|---|---|---|---|
+| ![M5Dial 设备端会话列表](docs/images/m5dial-session-list.png) | ![M5Dial 设备端轮盘布局](docs/images/m5dial-session-wheel.png) | ![M5Dial 设备端待答提问页](docs/images/m5dial-pending-2026-12-18.png) | ![M5Dial 设备端待批审批页](docs/images/m5dial-approval-2026-12-18.png) |
 
 ## 它解决什么问题
 
