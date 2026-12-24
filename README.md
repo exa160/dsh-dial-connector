@@ -157,9 +157,9 @@ data: {"normal":[...],"unread":[...],"generatedAt":1734600000000}
 
 ## 兼容性
 
-- **DSH**：`engines.dsh` 为 `^0.3.0-rc.3`（覆盖 `0.3.0-rc.3` / `0.3.0-rc.4`）。
+- **DSH**：`engines.dsh` 为 `^0.3.0-rc.3 || ^0.4.0-alpha.1`（覆盖 `0.3.0-rc.3` / `0.3.0-rc.4` / `0.4.0-alpha.1`）。
   DSH 会硬校验 `engines.dsh`，不覆盖当前版本时**直接跳过该 bundle**（日志 `skipping profile bundle …`）。
-- **Node.js**：`>= 22.6`（DSH `0.3.0-rc.4` 实际要求 `^24.22.3 || >= 26.13.1`）。
+- **Node.js**：`>= 22.6`（DSH `0.4.0-alpha.1` 实际要求 `^24.22.3 || >= 26.13.1`）。
 - **profile**：Web profile 挂载客户端半边（设置面板页）；hostless / sdk profile 仍可用设备接口，
   但没有管理页与全局未读。
 - **设备**：dial 协议 v2（`proto = 2`）——M5Dial、SuperDial 及任何实现同一协议的设备。

@@ -1,8 +1,8 @@
 # dsh-dial-connector 交接文档（dsh 侧优化 / 测试用）
 
 > 交付物：本仓库根目录 —— 一个同时充当 Cordis 插件与 bundle 的包（纯 ESM JS，无需构建）。
-> 当前插件版本 **v0.10.0**；设备协议为 **dial 协议 v2**（`proto = 2`，唯一权威规格 `PROTOCOL.md`，本文 §5 是其宿主侧概览）。
-> 目标版本：**dsh 0.3 rc**；`engines.dsh` 声明为 `^0.3.0-rc.3`（覆盖 0.3.0-rc.3 / 0.3.0-rc.4）。
+> 当前插件版本 **v0.10.1**；设备协议为 **dial 协议 v2**（`proto = 2`，唯一权威规格 `PROTOCOL.md`，本文 §5 是其宿主侧概览）。
+> 目标版本：**dsh 0.4.0-alpha.1（兼容 0.3 rc）**；`engines.dsh` 声明为 `^0.3.0-rc.3 || ^0.4.0-alpha.1`（覆盖 0.3.0-rc.3 / 0.3.0-rc.4 / 0.4.0-alpha.1）。
 > 插件在 `apply()` 里校验所需服务面，版本不匹配会**加载失败并给出明确错误**，不会静默降级。
 > 配套硬件固件（M5Dial / SuperDial 端）走同一套 dial 协议，协议见本文“设备协议”一节。
 > **版本沿革见 `../CHANGELOG.md`**；本文正文只描述当前状态。
@@ -11,11 +11,11 @@
 
 ## 0. 接手须知（当前部署与验证状态）
 
-### 部署现状（2026-12-18）
+### 部署现状（2026-12-24）
 
 | 宿主 | 地址 | DSH 版本 | 插件 | 安装方式 |
 |---|---|---|---|---|
-| 本机 | `192.168.x.x:3080` | 0.3.0-rc.3 | 运行中 v0.9.1；profile `link:` 已指向本仓库目录（v0.10.0），**下次重启生效** | profile `link:` → 本仓库目录 |
+| 本机 | `192.168.x.x:3080` | 0.4.0-alpha.1 | 运行中 v0.10.1（热重载生效，`POST /api/dial/v1/pair {}` → `400 {"error":"invalid"}`，接口已装载） | profile `link:` → 本仓库目录 |
 | 主机 B | `192.168.x.x:3080` | **0.3.0-rc.4** | **v0.10.0**（已换装并重启） | profile `link:` → `<插件目录>` |
 
 **主机 B 上的装法**：
@@ -35,14 +35,15 @@
 - 主机 B 的 DSH 是**裸进程**（`dsh web`，无 systemd 单元）：换插件 / 升级 DSH / 换 Node 后
   都要手动 `kill -TERM` + `setsid nohup dsh web &` 重起。
 - DSH 硬校验插件的 `engines.dsh`：不覆盖当前 DSH 版本的 bundle 在启动时**直接跳过**
-  （日志 `skipping profile bundle …`）。主机 B 上其它插件（如 `dsh-miloco-bridge`）的
-  `engines.dsh` 必须覆盖 0.3.0-rc.4 才会装载。
+  （日志 `skipping profile bundle …`）。`engines.dsh` 必须覆盖宿主运行的 DSH 版本
+  （本机 0.4.0-alpha.1、主机 B 0.3.0-rc.4）才会装载；主机 B 上其它插件（如 `dsh-miloco-bridge`）
+  仍按 0.3.0-rc.4 声明。
 - 主机 B 的 Node 是 **26.15.1**（NodeSource apt 源），满足 DSH 0.3.0-rc.4 的
   `engines.node: ^24.22.3 || >=26.13.1`。NodeSource 的 nodejs 替换 Ubuntu 捆绑包时
   会移除其 dev 工具包（webpack / eslint / node-gyp / libnode-dev / nodejs-doc）——
   主机 B 上没有需要它们的场景：ESP-IDF 固件构建走 IDF 自带工具链，插件依赖（schemastery）
   是纯 JS、无需编译原生模块。
-- 本机是 **0.3.0-rc.3**，主机 B 是 **0.3.0-rc.4** —— 两台差一个 rc，
+- 本机是 **0.4.0-alpha.1**，主机 B 是 **0.3.0-rc.4** —— 两台跨 0.3 rc / 0.4 alpha，
   但 dial 协议侧行为一致（`proto: 2`、11 个 caps）。
 
 **凭证 scope 与 bundle 行 id**：凭证 scope 与 bundle 行 id 都是 **`dial-connector`**。
@@ -65,10 +66,10 @@
   （Q1「能显示」、Q2「已前进」）。
 - **UI 渲染**：主机 B 上 `render.py --page pending/approval` 通过；截图在
   `shared/docs/images/m5dial-{pending,approval}-2026-12-18.png`。
-- **当前限制**：设备当前仍配对本机（本机运行中 v0.9.1），因此上述真机验证覆盖的是
-  **固件连续待答 UI**，不是 主机 B v0.10.0 gateway 的真实设备路径；要验它需把设备重新配对
-  到 主机 B，或重启本机 DSH 让 v0.10.0 生效。测试期间本机的 detail GET/PATCH 多次
-  1.5 s 超时（SSE/POST 正常），部署时应复核宿主 detail 延迟。
+- **当前限制**：上述真机验证记录于 2026-12-18，当时设备配对本机（运行中 v0.9.1），
+  覆盖的是**固件连续待答 UI**，不是 主机 B v0.10.0 gateway 的真实设备路径；设备当前配对状态
+  与 gateway 真实设备路径仍待复核（本机已升至 0.4.0-alpha.1 并热重载 v0.10.1，可作为复核环境）。
+  测试期间本机的 detail GET/PATCH 多次 1.5 s 超时（SSE/POST 正常），部署时应复核宿主 detail 延迟。
 
 ### 仍开放的事项
 
@@ -475,7 +476,7 @@ profile 挂载）的内存读记录 `{completedTurn, failed, readTurn, manualUnr
 
 **读记录访问方式**：宿主没有官方读取 API（公开方法只有 `mark` / `follow`），插件以
 防御性检查直接读服务的 `records` Map（内部实现，TS `private`）：`instanceof Map` +
-逐字段类型校验，异常即降级 `null`；引擎钉 `^0.3.0-rc.3`（该形状在 0.3 rc 未变，已核实）。
+逐字段类型校验，异常即降级 `null`；引擎范围 `^0.3.0-rc.3 || ^0.4.0-alpha.1`（该形状在 0.4.0-alpha.1 未变，已核实）。
 `follow()` 不采用（Host 侧调用语义未验证）。
 实现见 `src/reading.js`：服务通过 `ctx.get('sessionStatus')` 取（**可选注入**，
 headless 下为 `undefined`，一切降级为 `null` / `503`）。
@@ -579,7 +580,7 @@ composition, never as a total"——四段色带之和明显小于压力环已�
 ## 6. 实现要点（给 dsh 侧审阅）
 
 - **插件形态**：function plugin（`name`/`inject`/`Config`/`apply`），纯 ESM JS，无构建步骤；
-  依赖注入 10 项：`webServer, connection, connection.authentication, typertGateway, credentials, sessionQuery, sessions, agents, tokenMeter, timer`
+  依赖注入 10 项：`webServer, connection, connection:authentication, typertGateway, credentials, sessionQuery, sessions, agents, tokenMeter, timer`
   ——全部由 dsh-base 随带（`typertGateway` 即其 `typert-gateway` 行 / `dsh-api-gateway` 提供的
   owner 事件网关服务，设备作答结算必需；缺任何一个**加载失败**）。
 - **半边分工**：Host 半边（`index.js`）提供设备接口与 `/dial` 管理通道；Client 半边（`client.js`）
@@ -699,8 +700,9 @@ composition, never as a total"——四段色带之和明显小于压力环已�
 
 ### 7.2 真实 dsh 上的实测状态
 
-当前实测状态见 **§0**（部署现状与 M5Dial 真机验证现状）：主机 B 上 v0.10.0 已换装并重启、
-设备接口已装载；M5Dial 固件侧真机验证（烧写、`hello: proto=2 caps=11 rows=16`、
+当前实测状态见 **§0**（部署现状与 M5Dial 真机验证现状）：本机已升至 DSH 0.4.0-alpha.1 并
+热重载插件 v0.10.1（`POST /api/dial/v1/pair {}` → `400 {"error":"invalid"}`，设备接口与
+`/dial` 管理通道已装载）；主机 B 上 v0.10.0 已换装并重启；M5Dial 固件侧真机验证（烧写、`hello: proto=2 caps=11 rows=16`、
 连续待答）已通过。**仍待复核**：主机 B 的 gateway 真实设备路径（设备当前配对 `本机`）；
 `本机` 上 detail GET/PATCH 的延迟（测试期间多次 1.5 s 超时）。
 

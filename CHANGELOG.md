@@ -2,6 +2,10 @@
 
 本文件只记录版本沿革；仓库其它文档的正文只描述当前状态。
 
+## v0.10.1（2026-12-24）
+
+- 适配 DSH 0.4.0-alpha.1：`engines.dsh` 扩为 `^0.3.0-rc.3 || ^0.4.0-alpha.1`（保留 0.3 rc 支持），`DSH_TARGET_VERSION` 同步；`inject` 关联服务键迁移为 `connection:authentication`。dial 协议 v2 零变更。
+
 ## v0.10.0（2026-12-18）
 
 - 设备作答改由进程内 owner event client（`src/gateway-client.js`：owner Peer + `$events` 流 + `$events/result` 信封）结算，删除直接 `entry.resolve()`；未绑定到 gateway 的请求设备作答返回 `503 {"error":"unavailable"}`，无回退。
@@ -32,4 +36,11 @@
 - GitHub：https://github.com/exa160/dsh-dial-connector（public，topic `dsh-plugin`）。
 - 产物：`dsh-dial-connector-0.10.0.tgz`，40 个文件 / 230 kB（解包 469 kB）；
   npm shasum `753859f84f9ba5db6c867e4c1f0c38fb1e92669c`。
+- README / LICENSE / CHANGELOG 与 `docs/`（协议、交接、固件验收要求）随包发布，已做隐私脱敏。
+
+## v0.10.1 发布记录（2026-12-24）
+
+- npm：`dsh-dial-connector@0.10.1`（`dist-tags.latest = 0.10.1`），MIT。
+- 产物：`dsh-dial-connector-0.10.1.tgz`，40 个文件 / 230.7 kB（解包 470.4 kB）；
+  npm shasum `f572f6406b4d460a99a20e9bf47ac61dc708fac9`。
 - README / LICENSE / CHANGELOG 与 `docs/`（协议、交接、固件验收要求）随包发布，已做隐私脱敏。

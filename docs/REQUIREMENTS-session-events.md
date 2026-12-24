@@ -1,7 +1,7 @@
 # 需求与验收：会话状态事件与设备代答（固件侧）
 
 > 提出方：M5Dial 固件侧；接收方：dsh 侧插件（`dsh-m5dial-connecter/dsh-dial-connector`）。
-> 状态：**已实现并生效**。插件当前 v0.10.0，协议 dial v2（`proto = 2`）。
+> 状态：**已实现并生效**。插件当前 v0.10.1，协议 dial v2（`proto = 2`）。
 > 协议唯一权威是 `PROTOCOL.md`，宿主侧概览见 `HANDOVER.md` §5；本文件是固件侧验收口径。
 > 版本沿革见 `../CHANGELOG.md`。
 

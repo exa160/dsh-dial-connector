@@ -31,10 +31,10 @@ import { createViews } from './src/views.js'
 export const name = 'dial-connector'
 
 /** The plugin's own version, reported to the admin page. */
-const PLUGIN_VERSION = '0.10.0'
+const PLUGIN_VERSION = '0.10.1'
 
-/** The DSH versions this plugin's service surface was verified against. */
-const DSH_TARGET_VERSION = '0.3.0-rc.3 || 0.3.0-rc.4'
+/** The DSH version range this plugin's service surface was verified against. */
+const DSH_TARGET_VERSION = '^0.3.0-rc.3 || ^0.4.0-alpha.1'
 
 /**
  * Host services required before anything registers. Every one ships in the
@@ -47,7 +47,7 @@ const DSH_TARGET_VERSION = '0.3.0-rc.3 || 0.3.0-rc.4'
 export const inject = [
   'webServer',
   'connection',
-  'connection.authentication',
+  'connection:authentication',
   'typertGateway',
   'credentials',
   'sessionQuery',
@@ -77,7 +77,7 @@ function assertServiceSurface(ctx) {
     ['agents.list', ctx.agents?.list],
     ['tokenMeter.contextPressure', ctx.tokenMeter?.contextPressure],
     ['connection.createPeer', ctx.connection?.createPeer],
-    ['connection.authentication.register', ctx.connection?.authentication?.register],
+    ['connection:authentication.register', ctx.connection?.authentication?.register],
     ['typertGateway.wireStream.open', ctx.typertGateway?.wireStream?.open],
     ['connection.createSharedFetchHandler', ctx.connection?.createSharedFetchHandler],
     ['credentials.readRecord', ctx.credentials?.readRecord],
