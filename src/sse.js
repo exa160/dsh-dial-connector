@@ -16,7 +16,7 @@
  * ring and the `statusCursor` — with no `GET /status` there is nothing to
  * diff against.
  *
- * Every delay runs on the Host's timer service, which owns the timer on the
+ * Every delay runs on the Host's `std:timer` service, which owns the timer on the
  * plugin's own fiber: an unloaded plugin has no pending callback left, and
  * every callback guards itself so a throw cannot end the Host process.
  */

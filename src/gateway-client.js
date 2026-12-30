@@ -39,7 +39,7 @@ const RETRY_MAX_MS = 30000
  *
  * @param ctx - 插件上下文；需要 connection.createPeer、
  *   connection.createSharedFetchHandler、typertGateway.wireStream.open
- *   与 timer 服务（ctx.timeout）。ctx.effect 仅用于可选的生命周期挂接。
+ *   与 `std:timer` 服务（ctx.timeout）。ctx.effect 仅用于可选的生命周期挂接。
  * @param options - `{ logger, onFrame }`；onFrame 接收
  *   `{type:'waterfall',event,eventId,agentId,request}`、`{type:'cancel',eventId}`
  *   与断流时的 `{type:'disconnected'}`。
@@ -192,7 +192,7 @@ export function createGatewayClient(ctx, options) {
 
   /**
    * 用宿主的 ctx.timeout 安排指数退避重连（1s→2s→4s→…→封顶 30s）。
-   * 退避由宿主 timer 服务拥有，随插件卸载回收；回调自己兜错。
+   * 退避由宿主 `std:timer` 服务拥有，随插件卸载回收；回调自己兜错。
    */
   function scheduleRetry() {
     if (disposed || retryTimer !== undefined) return

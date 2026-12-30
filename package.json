@@ -1,6 +1,6 @@
 {
   "name": "dsh-dial-connector",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "description": "Dial desk companion for DeepSeek Harness: pair a dial device (M5Dial, SuperDial) over the LAN, then show the session list, one session's live detail and token usage on its screen.",
   "type": "module",
   "main": "./index.js",
@@ -25,7 +25,7 @@
     "CHANGELOG.md",
     "LICENSE"
   ],
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/exa160/dsh-dial-connector.git"
@@ -48,7 +48,7 @@
     "hardware"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.3 || ^0.4.0-alpha.1",
+    "dsh": "^0.3.0-rc.3 || ^0.4.0-alpha.1 || ^0.4.1-alpha.1",
     "node": ">=22.6"
   },
   "dependencies": {

@@ -2,6 +2,11 @@
 
 本文件只记录版本沿革；仓库其它文档的正文只描述当前状态。
 
+## v0.10.2（2026-12-30）
+
+- 适配 DSH 0.4.1-alpha.1：`timer` 服务键改为 `std:timer`（DSH 0.4.0-alpha.2 起），修复 Host 半边 pending 不激活；`engines.dsh` / `DSH_TARGET_VERSION` 扩为 `^0.3.0-rc.3 || ^0.4.0-alpha.1 || ^0.4.1-alpha.1`。dial 协议 v2 零变更。
+- 许可证由 MIT 改为 MITNC-1.1（MIT + No Capture License，source-available，非 OSI 开源）；`package.json` 使用 npm 自定义许可写法 `SEE LICENSE IN LICENSE`。
+
 ## v0.10.1（2026-12-24）
 
 - 适配 DSH 0.4.0-alpha.1：`engines.dsh` 扩为 `^0.3.0-rc.3 || ^0.4.0-alpha.1`（保留 0.3 rc 支持），`DSH_TARGET_VERSION` 同步；`inject` 关联服务键迁移为 `connection:authentication`。dial 协议 v2 零变更。

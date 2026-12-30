@@ -31,18 +31,18 @@ import { createViews } from './src/views.js'
 export const name = 'dial-connector'
 
 /** The plugin's own version, reported to the admin page. */
-const PLUGIN_VERSION = '0.10.1'
+const PLUGIN_VERSION = '0.10.2'
 
 /** The DSH version range this plugin's service surface was verified against. */
-const DSH_TARGET_VERSION = '^0.3.0-rc.3 || ^0.4.0-alpha.1'
+const DSH_TARGET_VERSION = '^0.3.0-rc.3 || ^0.4.0-alpha.1 || ^0.4.1-alpha.1'
 
 /**
  * Host services required before anything registers. Every one ships in the
  * dsh-base bundle, so the web / headless / sdk profiles all satisfy this list.
  *
- * `timer` supplies the disposal-aware timers every delay in this plugin uses:
- * they are owned by the plugin's own fiber, so an unloaded plugin leaves no
- * pending callback behind.
+ * `std:timer` (the DSH 0.4.0-alpha.2+ service key) supplies the disposal-aware
+ * timers every delay in this plugin uses: they are owned by the plugin's own
+ * fiber, so an unloaded plugin leaves no pending callback behind.
  */
 export const inject = [
   'webServer',
@@ -54,7 +54,7 @@ export const inject = [
   'sessions',
   'agents',
   'tokenMeter',
-  'timer',
+  'std:timer',
 ]
 
 /** Required configuration schema. */
