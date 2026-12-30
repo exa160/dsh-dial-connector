@@ -49,3 +49,11 @@
 - 产物：`dsh-dial-connector-0.10.1.tgz`，40 个文件 / 230.7 kB（解包 470.4 kB）；
   npm shasum `f572f6406b4d460a99a20e9bf47ac61dc708fac9`。
 - README / LICENSE / CHANGELOG 与 `docs/`（协议、交接、固件验收要求）随包发布，已做隐私脱敏。
+
+## v0.10.2 发布记录（2026-12-30）
+
+- npm：`dsh-dial-connector@0.10.2`（`dist-tags.latest = 0.10.2`），MITNC-1.1（source-available，非 OSI 开源）。
+- GitHub：https://github.com/exa160/dsh-dial-connector（public，topic `dsh-plugin`）；Release：https://github.com/exa160/dsh-dial-connector/releases/tag/v0.10.2。
+- 产物：`dsh-dial-connector-0.10.2.tgz`，40 个文件 / 233.9 kB（解包 478.8 kB）；
+  npm shasum `2cab5eb930951e80bbba2828f61ecf116f9216de`。
+- README / LICENSE / CHANGELOG 与 `docs/`（协议、交接、固件验收要求）随包发布，已做隐私脱敏。
